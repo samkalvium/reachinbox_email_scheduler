@@ -1,0 +1,18 @@
+# Dependency directories
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Coverage reports
+coverage/
+
+# OS/System files
+.DS_Store
+Thumbs.db
+
+# Documentation outputs or locks
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

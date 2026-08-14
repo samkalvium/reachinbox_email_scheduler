@@ -1,0 +1,16 @@
+{
+  "name": "reachinbox-email-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade email scheduler monorepo",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "echo \"Placeholder: dev\"",
+    "build": "echo \"Placeholder: build\"",
+    "lint": "echo \"Placeholder: lint\"",
+    "format": "echo \"Placeholder: format\""
+  }
+}

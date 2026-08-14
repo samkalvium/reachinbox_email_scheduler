@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Production / Build
+dist/
+build/
+
+# Coverage
+coverage/
+
+# Environments
+.env
+.env.*
+
+# Editor/IDE Configs
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
