@@ -1,0 +1,93 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum CampaignStatus {
+  SCHEDULED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum RecipientStatus {
+  PENDING
+  SCHEDULED
+  PROCESSING
+  SENT
+  FAILED
+}
+
+model User {
+  id        String     @id @default(uuid()) @db.Uuid
+  googleId  String     @unique
+  email     String     @unique
+  name      String
+  avatar    String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  senders   Sender[]
+  campaigns Campaign[]
+}
+
+model Sender {
+  id           String     @id @default(uuid()) @db.Uuid
+  userId       String     @db.Uuid
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email        String
+  smtpHost     String
+  smtpPort     Int
+  smtpUser     String
+  smtpPassword String
+  isDefault    Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  campaigns    Campaign[]
+
+  @@unique([userId, email])
+}
+
+model Campaign {
+  id                 String         @id @default(uuid()) @db.Uuid
+  userId             String         @db.Uuid
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  senderId           String         @db.Uuid
+  sender             Sender         @relation(fields: [senderId], references: [id], onDelete: Restrict)
+  subject            String
+  body               String
+  startTime          DateTime
+  delayBetweenEmails Int
+  hourlyLimit        Int
+  status             CampaignStatus
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  recipients         Recipient[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([userId, status])
+}
+
+model Recipient {
+  id           String          @id @default(uuid()) @db.Uuid
+  campaignId   String          @db.Uuid
+  campaign     Campaign        @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  email        String
+  scheduledAt  DateTime
+  sentAt       DateTime?
+  status       RecipientStatus
+  errorMessage String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([campaignId, email])
+  @@index([campaignId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([campaignId, status])
+}
